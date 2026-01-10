@@ -1,5 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import HolaMundo from '@/views/HolaMundo.vue'
+import PokemonView from '@/views/PokemonView.vue'
+import PreguntaView from '@/views/PreguntaView.vue'
 
 const routes = [
   {
@@ -8,6 +11,27 @@ const routes = [
     component: HomeView
   },
   {
+    path: '/hola',
+    name: 'hola',
+    component: HolaMundo
+  },
+  {
+    path: '/pregunta',
+    name: 'pregunta',
+    component: PreguntaView
+  },
+  
+
+  {
+    path: '/pokemon',
+    name: 'pokemon',
+        component: () => import( '../views/PokemonView.vue')
+
+
+  },
+  {
+    //carga peresoza, lazy loading, es algo esporadico
+
     path: '/about',
     name: 'about',
     // route level code-splitting
